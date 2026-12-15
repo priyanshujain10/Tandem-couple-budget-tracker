@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #1b1340;
+  --muted: #6e6892;
+  --cream: #fff7e8;
+  --paper: #ffffff;
+  --pink: #ff4d8d;
+  --violet: #8b5cf6;
+  --sky: #3aa8ff;
+  --mint: #16c784;
+  --sun: #ffc531;
+  --orange: #ff8a3d;
+  --lime: #9bdd1b;
+  --coral: #ff6b5e;
+  --cyan: #19c9d8;
+
+  --accent: var(--pink);
+  --accent-soft: #ffe1ec;
+  --bg: var(--cream);
+
+  /* darker twins of the brand colours, for TEXT on white/cream (>= 4.5:1) */
+  --accent-text: #c2185b;
+  --mint-text: #0b7a55;
+  --coral-text: #c62f25;
+  --lime-text: #4a7a00;
+}
+
+[data-space="personal"] {
+  --accent: var(--violet);
+  --accent-soft: #ece4ff;
+  --bg: #f4efff;
+  --accent-text: #6d28d9;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-pink: var(--pink);
+  --color-violet: var(--violet);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-sun: var(--sun);
+  --color-orange: var(--orange);
+  --color-lime: var(--lime);
+  --color-coral: var(--coral);
+  --color-cyan: var(--cyan);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-mint-text: var(--mint-text);
+  --color-coral-text: var(--coral-text);
+  --color-lime-text: var(--lime-text);
+  --font-display: var(--font-fredoka), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-dmsans), system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--sun);
+  background-image: radial-gradient(rgba(27, 19, 64, 0.16) 1.4px, transparent 1.4px);
+  background-size: 22px 22px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overscroll-behavior-y: none;
+}
+
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+@layer components {
+  .app-frame {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 30rem;
+    min-height: 100dvh;
+    background: var(--cream);
+    position: relative;
+  }
+  @media (min-width: 520px) {
+    .app-frame {
+      border-inline: 3px solid var(--ink);
+      box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0);
+    }
+  }
+
+  .card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 1.5rem;
+    box-shadow: 4px 4px 0 var(--ink);
+  }
+  .card-flat {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 1.25rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.7rem 1.4rem;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition:
+      transform 0.08s,
+      box-shadow 0.08s;
+  }
+  .btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--ink);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    box-shadow: 2px 2px 0 var(--ink);
+    cursor: not-allowed;
+  }
+  .btn-light {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+    padding: 0.4rem 0.9rem;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    min-height: 2.75rem;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: transform 0.08s;
+  }
+  .chip:active {
+    transform: scale(0.95);
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    color: white;
+  }
+
+  .field {
+    width: 100%;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 1rem;
+    padding: 0.7rem 0.9rem;
+    font-weight: 500;
+    outline: none;
+  }
+  .field:focus {
+    box-shadow: 3px 3px 0 var(--accent);
+  }
+  .field:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  /* keyboard focus ring for everything interactive */
+  :where(button, a, select, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  /* >= 44px hit area for small round icon buttons without changing how they look */
+  .hit {
+    position: relative;
+  }
+  .hit::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+  }
+
+  .num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .safe-b {
+    padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+  }
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: var(--len);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pop-in {
+  animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.sheet-in {
+  animation: sheet-up 0.28s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.fade-in {
+  animation: fade 0.2s both;
+}
+.wiggle {
+  animation: wiggle 2.4s ease-in-out infinite;
+}
+.grow-x {
+  transform-origin: left;
+  animation: grow-x 0.6s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.grow-y {
+  transform-origin: bottom;
+  animation: grow-y 0.55s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.draw {
+  animation: draw 0.9s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

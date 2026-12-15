@@ -1,0 +1,6 @@
+# Local CLI state / secrets (see supabase/README.md)
+.branches
+.temp
+.env
+.env.*
+!.env.example
